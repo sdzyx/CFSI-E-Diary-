@@ -1,0 +1,71 @@
+{
+  "name": "cfsi-ediary-pwa",
+  "version": "1.0.0",
+  "description": "CFSI E-Diary System - Progressive Web App with Mobile Optimization",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory public",
+    "serve": "npx http-server public -p 8000",
+    "build:pwa": "echo 'PWA is ready to deploy. Use Vercel publish button.'",
+    "build:apk": "npx @capacitor/cli build android",
+    "capacitor:init": "npx @capacitor/cli init && npx @capacitor/cli add android",
+    "test:mobile": "echo 'Open http://localhost:8000 and use DevTools mobile emulation (F12)'",
+    "lint:manifest": "curl -X POST https://www.pwabuilder.com/api/v1/validate -d @public/manifest.json"
+  },
+  "keywords": [
+    "pwa",
+    "progressive-web-app",
+    "school",
+    "ediary",
+    "mobile-app",
+    "android",
+    "capacitor"
+  ],
+  "author": "CFSI",
+  "license": "PROPRIETARY",
+  "devDependencies": {
+    "@capacitor/cli": "^5.0.0",
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/android": "^5.0.0",
+    "http-server": "^14.1.0"
+  },
+  "deployment": {
+    "web": {
+      "provider": "Vercel",
+      "steps": [
+        "1. Click Publish button in v0",
+        "2. Connect GitHub repository",
+        "3. Vercel deploys automatically",
+        "4. Share https://your-domain.vercel.app"
+      ]
+    },
+    "apk": {
+      "provider": "Capacitor + Android Studio",
+      "steps": [
+        "1. npm run capacitor:init",
+        "2. npm run build:apk",
+        "3. Open Android Studio",
+        "4. Build → Build APK(s)"
+      ]
+    }
+  },
+  "mobile": {
+    "android": {
+      "minVersion": 21,
+      "targetVersion": 33,
+      "packageName": "com.cfsi.ediary",
+      "appName": "CFSI E-Diary"
+    },
+    "ios": {
+      "minVersion": "11.0",
+      "appName": "CFSI E-Diary"
+    }
+  },
+  "pwa": {
+    "enabled": true,
+    "manifestFile": "public/manifest.json",
+    "serviceWorkerFile": "public/sw.js",
+    "offlineSupport": true,
+    "installable": true
+  }
+}
